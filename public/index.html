@@ -6,6 +6,21 @@
   <title>Home</title>
   <meta content="width=device-width, initial-scale=1" name="viewport" />
   <meta content="Webflow" name="generator" />
+  <script>
+    (() => {
+      try {
+        const stored = localStorage.getItem("theme");
+        const theme =
+          stored === "light" || stored === "dark"
+            ? stored
+            : window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+      document.documentElement.classList.add("am-boot");
+    })();
+  </script>
   <link href="/assets/605b508fb38c507e9db7c273/css/webflow-path-two.webflow.c49a36819.css" rel="stylesheet" type="text/css" />
   <style>
     @media (min-width:992px) {
@@ -96,7 +111,7 @@
   <script type="text/javascript">
     WebFont.load({
       google: {
-        families: ["Open Sans:300,300italic,400,400italic,600,600italic,700,700italic,800,800italic", "Inter:200,300,regular,500,600,700,800", "Montserrat:400,500,600"]
+        families: ["Open Sans:300,300italic,400,400italic,600,600italic,700,700italic,800,800italic", "Inter:200,300,regular,500,600,700,800", "Montserrat:400,500,600", "Outfit:400,500,600,700"]
       }
     });
 
@@ -168,24 +183,134 @@
     }
 
 
-    #scroll { scroll-margin-top: 96px; }
+    #scroll,
+    #apps { scroll-margin-top: 96px; }
+
+    html {
+      --am-bg: #faf9f6;
+      --am-paper: #f5f3ee;
+      --am-ink: #161513;
+      --am-muted: #5e5b54;
+      --am-line: #e2ddd4;
+      --am-ink-r: 22;
+      --am-ink-g: 21;
+      --am-ink-b: 19;
+      --am-talk-bg-r: 22;
+      --am-talk-bg-g: 21;
+      --am-talk-bg-b: 19;
+      --am-talk-fg-r: 250;
+      --am-talk-fg-g: 249;
+      --am-talk-fg-b: 246;
+      --am-logo-keep: 0;
+      --am-accent: #3a5348;
+      --am-wash: #eeeae2;
+      --am-glass: rgba(255, 255, 255, 0.86);
+      --am-shadow: 0 18px 50px rgba(22, 21, 19, 0.06);
+      color-scheme: light;
+    }
+
+    html[data-theme="dark"] {
+      --am-bg: #12110f;
+      --am-paper: #1b1a17;
+      --am-ink: #f3efe7;
+      --am-muted: #a8a399;
+      --am-line: #2e2c27;
+      --am-ink-r: 243;
+      --am-ink-g: 239;
+      --am-ink-b: 231;
+      --am-talk-bg-r: 243;
+      --am-talk-bg-g: 239;
+      --am-talk-bg-b: 231;
+      --am-talk-fg-r: 18;
+      --am-talk-fg-g: 17;
+      --am-talk-fg-b: 15;
+      --am-logo-keep: 1;
+      --am-accent: #9cb3a6;
+      --am-wash: #23211c;
+      --am-glass: rgba(27, 26, 23, 0.86);
+      --am-shadow: 0 18px 50px rgba(0, 0, 0, 0.32);
+      color-scheme: dark;
+    }
 
     body.body {
-      --pin-stripe: #e2ddd4;
-      background-color: #faf9f6;
-      color: #161513;
+      --pin-stripe: var(--am-line);
+      --body-display: var(--am-muted);
+      --dark-outline: var(--am-line);
+      background-color: var(--am-bg);
+      color: var(--am-ink);
     }
 
     .section-bottom-cover,
     .page-wrapper,
-    .hero-bottom-feature {
-      background-color: #faf9f6;
+    .hero-bottom-feature,
+    .left-preloader,
+    .right-preloader,
+    .stripe-preloader {
+      background-color: var(--am-bg);
     }
 
     .credits-wrapper,
     .newsletter-intro,
     .icon {
-      background-color: #f5f3ee !important;
+      background-color: var(--am-paper) !important;
+    }
+
+    html[data-theme="dark"] .body,
+    html[data-theme="dark"] .section h1,
+    html[data-theme="dark"] .section h2,
+    html[data-theme="dark"] .section h3,
+    html[data-theme="dark"] .section h4,
+    html[data-theme="dark"] .large-heading,
+    html[data-theme="dark"] .heading,
+    html[data-theme="dark"] .heading-2,
+    html[data-theme="dark"] .subtitle:not(.white),
+    html[data-theme="dark"] .list-item-text,
+    html[data-theme="dark"] .hero-feature-card,
+    html[data-theme="dark"] .menu-list-item,
+    html[data-theme="dark"] .field-label {
+      color: var(--am-ink);
+    }
+
+    html[data-theme="dark"] .body-display:not(.white) {
+      color: var(--am-muted);
+    }
+
+    html[data-theme="dark"] .featured-project-column,
+    html[data-theme="dark"] .card-circle,
+    html[data-theme="dark"] .card-circle.white {
+      background-color: var(--am-paper);
+    }
+
+    html[data-theme="dark"] .button:not(.white-outline):not(.grey-outline),
+    html[data-theme="dark"] .submit-button:not(.white) {
+      background-color: var(--am-ink);
+      border-color: var(--am-ink);
+      color: var(--am-bg);
+    }
+
+    html[data-theme="dark"] .button.grey-outline {
+      border-color: var(--am-line);
+      color: var(--am-ink);
+      background-color: transparent;
+    }
+
+    html[data-theme="dark"] .text-field:not(.light),
+    html[data-theme="dark"] .w-input:not(.light),
+    html[data-theme="dark"] .search {
+      background-color: var(--am-paper);
+      border-color: var(--am-line);
+      color: var(--am-ink);
+    }
+
+    html[data-theme="dark"] .icon img,
+    html[data-theme="dark"] .list-item-arrow {
+      filter: invert(1);
+    }
+
+    html[data-theme="dark"] .gallery-items-wrapper,
+    html[data-theme="dark"] .project-discovery-cover {
+      background-color: var(--am-bg);
+      color: var(--am-ink);
     }
 
     .home-hero .stripe-wrapper {
@@ -209,15 +334,40 @@
       position: fixed;
       inset: 0 0 auto;
       z-index: 1000;
-      height: 80px;
+      height: calc(80px - (var(--p) * 15px));
       color: #fff;
       font-family: Montserrat, sans-serif;
+    }
+
+    html.am-boot .am-header {
+      z-index: 10001;
+      transform: translate3d(0, -100%, 0);
+      will-change: transform;
+      animation: am-header-in 0.68s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
+    }
+
+    html.am-boot .am-header.is-in {
+      animation: none;
+      transform: translate3d(0, 0, 0);
+    }
+
+    @keyframes am-header-in {
+      from { transform: translate3d(0, -100%, 0); }
+      to { transform: translate3d(0, 0, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html.am-boot .am-header,
+      html.am-boot .am-header.is-in {
+        transform: none;
+        animation: none;
+      }
     }
 
     .am-nav-cover {
       position: absolute;
       inset: 0;
-      background: #faf9f6;
+      background: var(--am-bg);
       box-shadow: 0 12px 36px -8px rgba(22, 21, 19, 0.06);
       transform: translateY(calc((var(--p) - 1) * 100%));
       pointer-events: none;
@@ -229,18 +379,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      width: calc(96% - (var(--p) * 3%));
-      max-width: 1400px;
-      height: 80px;
+      width: calc(min(1400px, 100vw - 10vw) * (1 - (var(--p) * 0.03)));
+      max-width: none;
+      height: 100%;
       margin: 0 auto;
-      border-bottom: 1px solid color-mix(in srgb, rgba(255,255,255,0.28) calc((1 - var(--p)) * 100%), rgba(226, 221, 212, 0.7));
+      border-bottom: 1px solid color-mix(in srgb, rgba(255,255,255,0.28) calc((1 - var(--p)) * 100%), color-mix(in srgb, var(--am-line) 70%, transparent));
     }
 
     .am-brand img {
       display: block;
       width: auto;
       height: 42px;
-      filter: invert(calc(1 - var(--p)));
+      filter: invert(calc(1 - (var(--p) * (1 - var(--am-logo-keep)))));
     }
 
     .am-nav {
@@ -250,14 +400,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 80px;
+      height: 100%;
       pointer-events: none;
     }
 
     .am-nav a,
     .am-drop-toggle {
       pointer-events: auto;
-      color: rgb(calc(255 - (var(--p) * 233)), calc(255 - (var(--p) * 234)), calc(255 - (var(--p) * 236)));
+      display: flex;
+      align-items: center;
+      height: 100%;
+      color: rgb(calc(255 - (var(--p) * (255 - var(--am-ink-r)))), calc(255 - (var(--p) * (255 - var(--am-ink-g)))), calc(255 - (var(--p) * (255 - var(--am-ink-b)))));
       text-decoration: none;
       font-size: 12px;
       letter-spacing: 3px;
@@ -267,7 +420,7 @@
       padding: 0 20px;
       cursor: pointer;
       font-family: inherit;
-      line-height: 80px;
+      line-height: 1;
     }
 
     .am-drop { position: relative; pointer-events: auto; }
@@ -275,11 +428,11 @@
     .am-drop-list {
       display: none;
       position: absolute;
-      top: 68px;
+      top: calc(100% - 12px);
       left: 50%;
       transform: translateX(-50%);
       min-width: 220px;
-      background: #faf9f6;
+      background: var(--am-bg);
       padding: 0;
       box-shadow: 0 18px 36px -8px rgba(22, 21, 19, 0.08);
     }
@@ -288,12 +441,12 @@
 
     .am-drop-list a {
       display: block;
-      color: #161513;
+      color: var(--am-ink);
       text-align: center;
       line-height: 1.2;
       padding: 20px;
       letter-spacing: 3px;
-      border-bottom: 1px solid #e2ddd4;
+      border-bottom: 1px solid var(--am-line);
     }
 
     .am-drop-list a:last-child { border-bottom: 0; }
@@ -311,14 +464,23 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      min-height: 44px;
       padding: 12px 32px;
+      overflow: hidden;
       border-radius: 100px;
-      background: rgb(calc(255 - (var(--p) * 233)), calc(255 - (var(--p) * 234)), calc(255 - (var(--p) * 236)));
-      color: rgb(calc(max(0, (var(--p) - 0.42) / 0.58) * 250), calc(max(0, (var(--p) - 0.42) / 0.58) * 249), calc(max(0, (var(--p) - 0.42) / 0.58) * 246));
+      background: rgb(calc(255 - (var(--p) * (255 - var(--am-talk-bg-r)))), calc(255 - (var(--p) * (255 - var(--am-talk-bg-g)))), calc(255 - (var(--p) * (255 - var(--am-talk-bg-b)))));
+      color: rgb(calc(max(0, (var(--p) - 0.42) / 0.58) * var(--am-talk-fg-r)), calc(max(0, (var(--p) - 0.42) / 0.58) * var(--am-talk-fg-g)), calc(max(0, (var(--p) - 0.42) / 0.58) * var(--am-talk-fg-b)));
       text-decoration: none;
       font-size: 9px;
       letter-spacing: 3px;
       text-transform: uppercase;
+      transform: scale(1);
+      transform-origin: center;
+    }
+
+    .am-talk-text {
+      display: block;
+      line-height: 1.2;
     }
 
     .am-menu-btn {
@@ -334,20 +496,35 @@
     .am-menu-btn span {
       display: block;
       height: 1.5px;
-      background: rgb(calc(255 - (var(--p) * 233)), calc(255 - (var(--p) * 234)), calc(255 - (var(--p) * 236)));
+      background: rgb(calc(255 - (var(--p) * (255 - var(--am-ink-r)))), calc(255 - (var(--p) * (255 - var(--am-ink-g)))), calc(255 - (var(--p) * (255 - var(--am-ink-b)))));
       margin: 6px 0;
+    }
+
+    .am-theme {
+      border: 1px solid color-mix(in srgb, rgba(255,255,255,0.45) calc((1 - var(--p)) * 100%), var(--am-line));
+      background: transparent;
+      color: rgb(calc(255 - (var(--p) * (255 - var(--am-ink-r)))), calc(255 - (var(--p) * (255 - var(--am-ink-g)))), calc(255 - (var(--p) * (255 - var(--am-ink-b)))));
+      border-radius: 999px;
+      min-height: 36px;
+      padding: 0 14px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
     }
 
     @media (max-width: 991px) {
       .am-nav {
         display: none;
         position: absolute;
-        top: 80px;
+        top: 100%;
         left: 0;
         right: 0;
         height: auto;
         margin: 0;
-        background: #faf9f6;
+        background: var(--am-bg);
         flex-direction: column;
         align-items: stretch;
         gap: 0;
@@ -362,11 +539,11 @@
       .am-drop-toggle {
         display: block;
         width: 100%;
-        color: #161513;
+        color: var(--am-ink);
         text-align: center;
         line-height: 1.2;
         padding: 18px 16px;
-        border-top: 1px solid #e2ddd4;
+        border-top: 1px solid var(--am-line);
       }
 
       .am-drop-list {
@@ -378,7 +555,215 @@
 
       .am-menu-btn { display: block; }
 
+      .am-header-actions { gap: 12px; }
+
+      .am-talk { padding: 12px 18px; }
+
+      .am-theme { min-height: 32px; padding: 0 12px; font-size: 12px; }
+
       .footer-logo { height: 52px; }
+    }
+
+    .am-slider {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      padding: 56px 0 48px;
+      background: var(--am-bg);
+      color: var(--am-ink);
+      font-family: Outfit, "Segoe UI", sans-serif;
+    }
+
+    .am-slider .hero-carousel { width: 100%; min-width: 0; }
+
+    .am-slider .hero-track {
+      display: flex;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 0;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .am-slider .hero-track { touch-action: pan-y; }
+      .am-slider .hero-track.is-dragging,
+      .am-slider .hero-track.is-settling { touch-action: none; }
+    }
+
+    .am-slider .hero-track::-webkit-scrollbar { display: none; }
+
+    .am-slider .hero-track.is-dragging,
+    .am-slider .hero-track.is-jumping,
+    .am-slider .hero-track.is-settling {
+      scroll-snap-type: none;
+      scroll-behavior: auto;
+    }
+
+    .am-slider .hero-track.is-dragging {
+      cursor: grabbing;
+      user-select: none;
+    }
+
+    .am-slider .hero-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      min-width: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    .am-slider .hero-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .am-slider .hero-arrow {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--am-line);
+      background: var(--am-glass);
+      color: var(--am-ink);
+      border-radius: 999px;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .am-slider .hero-arrow:hover { border-color: var(--am-ink); }
+
+    .am-slider .hero-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .am-slider .hero-dot {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--am-ink) 22%, transparent);
+      cursor: pointer;
+    }
+
+    .am-slider .hero-dot.is-active {
+      width: 22px;
+      background: var(--am-ink);
+    }
+
+    .am-slider .hero-inner {
+      width: min(1040px, calc(100% - 48px));
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .am-slider h1 {
+      max-width: 16ch;
+      margin: 0 0 22px;
+      font-family: Montserrat, Outfit, sans-serif;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--am-ink);
+      font-size: clamp(36px, 6vw, 64px);
+    }
+
+    .am-slider .eyebrow {
+      margin: 0 0 14px;
+      color: var(--am-accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .am-slider .lede,
+    .am-slider .section-copy {
+      max-width: 46ch;
+      margin: 0;
+      color: var(--am-muted);
+      font-size: 19px;
+      line-height: 1.65;
+    }
+
+    .am-slider .hero-copy .section-copy { margin-top: 16px; }
+
+    .am-slider .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .am-slider .btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+
+    .am-slider .btn:hover { text-decoration: none; }
+
+    .am-slider .btn-primary {
+      background: var(--am-ink);
+      color: var(--am-bg);
+    }
+
+    .am-slider .btn-primary:hover {
+      background: color-mix(in srgb, var(--am-ink) 88%, var(--am-accent));
+    }
+
+    .am-slider .btn-ghost {
+      border-color: var(--am-line);
+      color: var(--am-ink);
+      background: color-mix(in srgb, var(--am-bg) 72%, transparent);
+    }
+
+    .am-slider .slide-visual {
+      margin: 0;
+      width: 260px;
+      max-width: 100%;
+    }
+
+    .am-slider .slide-visual.is-studio {
+      width: min(260px, 52vw);
+    }
+
+    .am-slider .slide-visual.is-olyve,
+    .am-slider .slide-visual.is-linkflow,
+    .am-slider .slide-visual.is-today {
+      width: min(220px, 46vw);
+    }
+
+    .am-slider .slide-visual img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 28px;
+    }
+
+    @media (max-width: 860px) {
+      .am-slider { padding-top: 40px; }
+      .am-slider .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
     }
   </style>
 </head>
@@ -413,7 +798,8 @@
         </div>
       </nav>
       <div class="am-header-actions">
-        <a class="am-talk" href="/support">Let's talk</a>
+        <a class="am-talk" href="/support"><span class="am-talk-text">Let's talk</span></a>
+        <button class="am-theme" type="button" data-theme-toggle aria-label="Toggle color theme">Dark</button>
         <button class="am-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="am-nav">
           <span></span><span></span>
         </button>
@@ -487,7 +873,119 @@
         </div>
       </div>
     </div>
-    <div id="scroll" class="section no-verticle-padding clip">
+    <section id="scroll" class="am-slider" aria-label="Axial Motion">
+      <div class="hero-carousel" data-hero-carousel>
+        <div class="hero-track" data-hero-track>
+          <article class="hero-slide" aria-label="1 of 4">
+            <div class="hero-inner">
+              <div class="hero-copy">
+                <p class="eyebrow">For owners and operators</p>
+                <h1>Tools and automation for the people who run the company.</h1>
+                <p class="lede">
+                  Axial Motion builds software that shortens a real job —
+                  a visit, a referral, a day of work — instead of adding another
+                  dashboard.
+                </p>
+                <p class="section-copy">
+                  We specialize in tools and automation for company
+                  owners and operators. Three products live here: Olyve,
+                  Linkflow, and Today.
+                </p>
+                <div class="hero-actions">
+                  <a class="btn btn-primary" href="#apps">See the work</a>
+                  <a class="btn btn-ghost" href="/about">About the studio</a>
+                </div>
+              </div>
+              <figure class="slide-visual is-studio">
+                <img src="/studio.png" alt="Axial Motion studio" width="1782" height="1706" />
+              </figure>
+            </div>
+          </article>
+
+          <article class="hero-slide" aria-label="2 of 4">
+            <div class="hero-inner">
+              <div class="hero-copy">
+                <p class="eyebrow">Product · Olyve</p>
+                <h1>The operating system for a service business.</h1>
+                <p class="lede">
+                  Clients, visits, estimates, invoices, and inbox — so
+                  the week is not running out of a group chat.
+                </p>
+                <p class="section-copy">
+                  Built for field and home-service teams. Private beta.
+                </p>
+                <div class="hero-actions">
+                  <a class="btn btn-primary" href="https://getolyve.com">getolyve.com</a>
+                  <a class="btn btn-ghost" href="https://getolyve.com">Read more</a>
+                </div>
+              </div>
+              <figure class="slide-visual is-olyve">
+                <img src="/olyve.png" alt="Olyve app" width="864" height="1732" />
+              </figure>
+            </div>
+          </article>
+
+          <article class="hero-slide" aria-label="3 of 4">
+            <div class="hero-inner">
+              <div class="hero-copy">
+                <p class="eyebrow">Product · Linkflow</p>
+                <h1>Referral programs without the spreadsheet.</h1>
+                <p class="lede">
+                  Companies create programs. Customers get unique links.
+                  Conversions get tracked.
+                </p>
+                <p class="section-copy">
+                  For operators who already ask customers to refer, and
+                  are tired of managing it by hand.
+                </p>
+                <div class="hero-actions">
+                  <a class="btn btn-primary" href="https://linkflow.link">linkflow.link</a>
+                  <a class="btn btn-ghost" href="https://linkflow.link">Read more</a>
+                </div>
+              </div>
+              <figure class="slide-visual is-linkflow">
+                <img src="/linkflow.png" alt="Linkflow app" width="666" height="1436" />
+              </figure>
+            </div>
+          </article>
+
+          <article class="hero-slide" aria-label="4 of 4">
+            <div class="hero-inner">
+              <div class="hero-copy">
+                <p class="eyebrow">Product · Today</p>
+                <h1>Three goals. That is the whole day.</h1>
+                <p class="lede">
+                  Daily goals, notes as you go, a calendar of past days,
+                  and larger goals you can break down and pull onto today.
+                </p>
+                <p class="section-copy">
+                  A personal tool with one rule: three main goals per
+                  day.
+                </p>
+                <div class="hero-actions">
+                  <a class="btn btn-primary" href="https://today.andybotero.com">today.andybotero.com</a>
+                  <a class="btn btn-ghost" href="https://today.andybotero.com">Read more</a>
+                </div>
+              </div>
+              <figure class="slide-visual is-today">
+                <img src="/today.png" alt="Today app with three daily goals" width="660" height="1434" />
+              </figure>
+            </div>
+          </article>
+        </div>
+        <div class="hero-nav">
+          <button type="button" class="hero-arrow" data-hero-prev aria-label="Previous slide">‹</button>
+          <div class="hero-dots" data-hero-dots>
+            <button type="button" class="hero-dot is-active" aria-label="Go to slide 1" aria-current="true"></button>
+            <button type="button" class="hero-dot" aria-label="Go to slide 2"></button>
+            <button type="button" class="hero-dot" aria-label="Go to slide 3"></button>
+            <button type="button" class="hero-dot" aria-label="Go to slide 4"></button>
+          </div>
+          <button type="button" class="hero-arrow" data-hero-next aria-label="Next slide">›</button>
+        </div>
+      </div>
+    </section>
+    <div id="apps" class="section no-verticle-padding clip">
       <div class="wrapper">
         <div class="page-info-ribbon">
           <div id="w-node-c27b363e-e641-8c08-06d3-18a7d9643386-ceb7c274" class="credits-wrapper">
@@ -1631,14 +2129,13 @@
         const open = drop.classList.toggle('is-open');
         dropBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
-      const range = 320;
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let current = 0;
-      const targetProgress = () => Math.min(1, Math.max(0, window.scrollY / range));
+      const targetProgress = () => Math.min(1, Math.max(0, window.scrollY / 210));
       const paint = (value) => header.style.setProperty('--p', value.toFixed(4));
       const tick = () => {
         const target = targetProgress();
-        current = reduceMotion ? target : current + (target - current) * 0.16;
+        current = reduceMotion ? target : current + (target - current) * 0.42;
         if (Math.abs(target - current) < 0.001) current = target;
         paint(current);
         requestAnimationFrame(tick);
@@ -1649,8 +2146,109 @@
     })();
 
     (() => {
+      const header = document.querySelector('.am-header');
+      if (!header) return;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let shown = false;
+      const show = () => {
+        if (shown) return;
+        shown = true;
+        header.classList.add('is-in');
+      };
+      if (reduceMotion) {
+        show();
+        return;
+      }
+      header.addEventListener('animationend', show, { once: true });
+    })();
+
+    (() => {
+      const talk = document.querySelector('.am-talk');
+      const text = talk?.querySelector('.am-talk-text');
+      if (!talk || !text) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const ease = 'cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+      let token = 0;
+      const currentTransform = (el, fallback) => {
+        const value = getComputedStyle(el).transform;
+        return !value || value === 'none' ? fallback : value;
+      };
+
+      const roll = (scale) => {
+        const id = ++token;
+        const talkFrom = currentTransform(talk, 'scale(1)');
+        const textFrom = currentTransform(text, 'translateY(0px) skewY(0deg)');
+        talk.getAnimations().forEach((animation) => animation.cancel());
+        text.getAnimations().forEach((animation) => animation.cancel());
+
+        talk.animate(
+          [{ transform: talkFrom }, { transform: `scale(${scale})` }],
+          { duration: 500, easing: ease, fill: 'forwards' }
+        );
+
+        const rise = text.animate(
+          [
+            { transform: textFrom, opacity: 1 },
+            { transform: 'translateY(-48px) skewY(7deg)', opacity: 1 }
+          ],
+          { duration: 500, easing: ease, fill: 'forwards' }
+        );
+
+        rise.finished.then(() => {
+          if (id !== token) return;
+          text.getAnimations().forEach((animation) => animation.cancel());
+          text.style.opacity = '0';
+          text.style.transform = 'translateY(48px) skewY(7deg)';
+          text.style.opacity = '1';
+          return text.animate(
+            [
+              { transform: 'translateY(48px) skewY(7deg)' },
+              { transform: 'translateY(0px) skewY(0deg)' }
+            ],
+            { duration: 500, easing: ease, fill: 'forwards' }
+          ).finished;
+        }).then(() => {
+          if (id !== token) return;
+          text.getAnimations().forEach((animation) => animation.cancel());
+          talk.getAnimations().forEach((animation) => animation.cancel());
+          text.style.transform = 'translateY(0px) skewY(0deg)';
+          text.style.opacity = '1';
+          talk.style.transform = `scale(${scale})`;
+        }).catch(() => {});
+      };
+
+      talk.addEventListener('mouseenter', () => roll(0.95));
+      talk.addEventListener('mouseleave', () => roll(1));
+      talk.addEventListener('focus', () => roll(0.95));
+      talk.addEventListener('blur', () => roll(1));
+    })();
+
+    (() => {
       const year = document.getElementById("year");
       if (year) year.textContent = String(new Date().getFullYear());
+    })();
+
+    (() => {
+      const root = document.documentElement;
+      const storedTheme = () => localStorage.getItem("theme");
+      const systemTheme = () =>
+        window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      const applyTheme = (theme) => {
+        root.setAttribute("data-theme", theme);
+        document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+          button.setAttribute("aria-pressed", String(theme === "dark"));
+          button.textContent = theme === "dark" ? "Light" : "Dark";
+        });
+      };
+      applyTheme(storedTheme() === "light" || storedTheme() === "dark" ? storedTheme() : systemTheme());
+      document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          localStorage.setItem("theme", next);
+          applyTheme(next);
+        });
+      });
     })();
 
     (() => {
@@ -1676,6 +2274,315 @@
         }, 2800);
       });
       check();
+    })();
+
+    (() => {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const carousel = document.querySelector("[data-hero-carousel]");
+      const track = carousel?.querySelector("[data-hero-track]");
+      const originals = track ? [...track.querySelectorAll(".hero-slide")] : [];
+      const dots = carousel ? [...carousel.querySelectorAll(".hero-dot")] : [];
+      const prev = carousel?.querySelector("[data-hero-prev]");
+      const next = carousel?.querySelector("[data-hero-next]");
+
+      if (!(carousel && track && originals.length > 1)) return;
+
+      const count = originals.length;
+      const cloneSlide = (slide) => {
+        const clone = slide.cloneNode(true);
+        clone.setAttribute("aria-hidden", "true");
+        clone.setAttribute("inert", "");
+        clone.removeAttribute("aria-label");
+        return clone;
+      };
+
+      track.insertBefore(cloneSlide(originals[count - 1]), originals[0]);
+      track.appendChild(cloneSlide(originals[0]));
+
+      let logical = 0;
+      let physical = 1;
+      let autoplayTimer = 0;
+      let idleTimer = 0;
+      let dragging = false;
+      let jumping = false;
+      let settling = false;
+      let touching = false;
+      let axis = null;
+      let settleFrame = 0;
+      let startX = 0;
+      let startY = 0;
+      let startScroll = 0;
+      const AUTOPLAY_MS = 7000;
+      const canHover = window.matchMedia("(hover: hover)").matches;
+      const isPhone = () =>
+        window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+
+      const width = () => track.clientWidth;
+      const maxPhysical = count + 1;
+      const busy = () => dragging || jumping || settling || touching;
+      const logicalOf = (p) => {
+        if (p <= 0) return count - 1;
+        if (p >= maxPhysical) return 0;
+        return p - 1;
+      };
+
+      const setDots = () => {
+        dots.forEach((dot, i) => {
+          dot.classList.toggle("is-active", i === logical);
+          if (i === logical) dot.setAttribute("aria-current", "true");
+          else dot.removeAttribute("aria-current");
+        });
+      };
+
+      const stopAutoplay = () => {
+        window.clearTimeout(autoplayTimer);
+        autoplayTimer = 0;
+      };
+
+      const armAutoplay = () => {
+        stopAutoplay();
+        if (reduceMotion || document.hidden) return;
+        autoplayTimer = window.setTimeout(() => {
+          if (busy()) {
+            autoplayTimer = 0;
+            return;
+          }
+          goPhysical(physical + 1);
+        }, AUTOPLAY_MS);
+      };
+
+      const syncFromScroll = () => {
+        const w = width();
+        if (!w || jumping || settling) return;
+        physical = Math.round(track.scrollLeft / w);
+        logical = logicalOf(physical);
+        setDots();
+      };
+
+      const jumpTo = (p) => {
+        jumping = true;
+        track.classList.add("is-jumping");
+        physical = p;
+        logical = logicalOf(p);
+        setDots();
+        const x = p * width();
+        const apply = () => track.scrollTo({ left: x, behavior: "auto" });
+        apply();
+        requestAnimationFrame(() => {
+          apply();
+          requestAnimationFrame(() => {
+            apply();
+            track.classList.remove("is-jumping");
+            jumping = false;
+          });
+        });
+      };
+
+      const finishOnClone = () => {
+        if (physical === 0) jumpTo(count);
+        else if (physical === maxPhysical) jumpTo(1);
+      };
+
+      const stopSettle = () => {
+        if (settleFrame) cancelAnimationFrame(settleFrame);
+        settleFrame = 0;
+        settling = false;
+        track.classList.remove("is-settling");
+      };
+
+      const settleTo = (p) => {
+        if (settleFrame) cancelAnimationFrame(settleFrame);
+        settleFrame = 0;
+
+        p = Math.max(0, Math.min(maxPhysical, p));
+        const w = width();
+        const from = track.scrollLeft;
+        const to = p * w;
+        physical = p;
+        logical = logicalOf(p);
+        setDots();
+        settling = true;
+        track.classList.add("is-settling");
+
+        if (reduceMotion || Math.abs(to - from) < 1) {
+          track.scrollTo({ left: to, behavior: "auto" });
+          stopSettle();
+          finishOnClone();
+          return;
+        }
+
+        const distance = Math.abs(to - from);
+        const duration = isPhone()
+          ? Math.min(920, Math.max(560, distance * 0.8))
+          : Math.min(480, Math.max(220, distance * 0.45));
+        const started = performance.now();
+        const ease = (t) => 1 - (1 - t) ** 3;
+
+        const step = (now) => {
+          const t = Math.min(1, (now - started) / duration);
+          track.scrollLeft = from + (to - from) * ease(t);
+          if (t < 1) {
+            settleFrame = requestAnimationFrame(step);
+            return;
+          }
+          track.scrollLeft = to;
+          stopSettle();
+          finishOnClone();
+        };
+
+        settleFrame = requestAnimationFrame(step);
+      };
+
+      const goPhysical = (p, instant = false) => {
+        armAutoplay();
+        p = Math.max(0, Math.min(maxPhysical, p));
+        if (instant) jumpTo(p);
+        else settleTo(p);
+      };
+
+      const onIdle = () => {
+        if (busy()) return;
+        syncFromScroll();
+        finishOnClone();
+        if (!autoplayTimer) armAutoplay();
+      };
+
+      const queueIdle = () => {
+        window.clearTimeout(idleTimer);
+        idleTimer = window.setTimeout(onIdle, 140);
+      };
+
+      const settleFromGesture = (delta, originScroll) => {
+        const w = width();
+        const from = Math.round(originScroll / w);
+        const nearest = Math.round(track.scrollLeft / w);
+        const target = Math.max(
+          0,
+          Math.min(maxPhysical, Math.abs(delta) > w * 0.15 ? from + (delta < 0 ? 1 : -1) : nearest),
+        );
+        settleTo(target);
+      };
+
+      prev?.addEventListener("click", () => goPhysical(physical - 1));
+      next?.addEventListener("click", () => goPhysical(physical + 1));
+      dots.forEach((dot, i) => dot.addEventListener("click", () => goPhysical(i + 1)));
+
+      track.addEventListener(
+        "scroll",
+        () => {
+          requestAnimationFrame(syncFromScroll);
+          if (!busy()) queueIdle();
+        },
+        { passive: true },
+      );
+      track.addEventListener("scrollend", () => {
+        if (!busy()) onIdle();
+      });
+
+      track.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "touch") return;
+        armAutoplay();
+        stopSettle();
+        dragging = true;
+        startX = event.clientX;
+        startScroll = track.scrollLeft;
+        track.classList.add("is-dragging");
+        track.setPointerCapture(event.pointerId);
+      });
+
+      track.addEventListener(
+        "touchstart",
+        (event) => {
+          const touch = event.touches[0];
+          if (!touch) return;
+          touching = true;
+          axis = null;
+          startX = touch.clientX;
+          startY = touch.clientY;
+          startScroll = track.scrollLeft;
+          stopSettle();
+          armAutoplay();
+        },
+        { passive: true },
+      );
+
+      track.addEventListener(
+        "touchmove",
+        (event) => {
+          if (!touching || event.touches.length !== 1) return;
+          const touch = event.touches[0];
+          const dx = touch.clientX - startX;
+          const dy = touch.clientY - startY;
+          if (!axis) {
+            if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+            axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+            if (axis === "x") {
+              dragging = true;
+              track.classList.add("is-dragging");
+            }
+          }
+          if (axis !== "x") return;
+          event.preventDefault();
+          track.scrollLeft = startScroll - dx;
+        },
+        { passive: false },
+      );
+
+      const endTouch = (event) => {
+        if (!touching) return;
+        const wasX = axis === "x";
+        const touch = event.changedTouches?.[0];
+        const delta = touch ? touch.clientX - startX : 0;
+        touching = false;
+        axis = null;
+        if (!wasX) {
+          queueIdle();
+          return;
+        }
+        dragging = false;
+        track.classList.add("is-settling");
+        track.classList.remove("is-dragging");
+        settleFromGesture(delta, startScroll);
+      };
+
+      window.addEventListener("touchend", endTouch, { passive: true });
+      window.addEventListener("touchcancel", endTouch, { passive: true });
+
+      track.addEventListener("pointermove", (event) => {
+        if (!dragging || touching) return;
+        track.scrollLeft = startScroll - (event.clientX - startX);
+      });
+
+      const endDrag = (event) => {
+        if (!dragging || touching) return;
+        dragging = false;
+        track.classList.add("is-settling");
+        track.classList.remove("is-dragging");
+        settleFromGesture(event.clientX - startX, startScroll);
+      };
+
+      const endPointer = (event) => {
+        if (event.pointerType === "touch") return;
+        endDrag(event);
+      };
+
+      window.addEventListener("pointerup", endPointer);
+      window.addEventListener("pointercancel", endPointer);
+      window.addEventListener("resize", () => jumpTo(logical + 1));
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stopAutoplay();
+        else if (!busy()) armAutoplay();
+      });
+
+      if (canHover) {
+        carousel.addEventListener("mouseenter", stopAutoplay);
+        carousel.addEventListener("mouseleave", () => {
+          if (!busy()) armAutoplay();
+        });
+      }
+
+      jumpTo(1);
+      armAutoplay();
     })();
   </script>
 </body>
