@@ -1,0 +1,77 @@
+/* Initial states for transplanted Rhythm / Path Three interactions */
+.am-rhythm .service-card-hover {
+  transform: translate3d(0, 100%, 0);
+}
+.am-rhythm .hover-line-fill {
+  transform: translate3d(-100%, 0, 0);
+}
+.am-rhythm .hover-slider-arrow {
+  opacity: 0;
+}
+.am-rhythm .about-background,
+.am-rhythm .testimonial-background {
+  transform: translate3d(0, -10%, 0) scale3d(1.2, 1.2, 1);
+  transform-origin: center center;
+  will-change: transform;
+}
+.am-path3 .benefit-intro-background,
+.am-path3 .steps-background {
+  transform: scale3d(1.1, 1.1, 1);
+  transform-origin: center center;
+}
+.am-path3 .background-load-top,
+.am-path3 .background-load-bottom {
+  display: block;
+  transform: translate3d(0, 0, 0);
+}
+.am-path3 .steps-card {
+  opacity: 0;
+  transform: translate3d(0, 40%, 0) skew(0deg, 5deg);
+}
+.am-path3 .steps-circle-outline {
+  transform: scale3d(0, 0, 1);
+}
+.am-path3 .paralax-background {
+  transform: translate3d(0, 24px, 0) scale3d(1.05, 1.05, 1);
+  transform-origin: center center;
+  will-change: transform;
+}
+.am-path3 .membership-outline-circle {
+  transform: scale3d(0, 0, 1);
+}
+.am-path3 .vacations-tab-link.w--current .membership-outline-circle {
+  transform: scale3d(1, 1, 1);
+  border-color: #081c3a;
+}
+.am-path3 .dropdown-wrapper {
+  opacity: 0;
+  transform: translate3d(0, -24px, 0) scale3d(0.85, 0.85, 1);
+}
+.am-path3 .card-arrow-icon {
+  opacity: 0;
+  transform: translate3d(-12px, 0, 0) scale3d(0.8, 0.8, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .am-rhythm .service-card-hover,
+  .am-rhythm .hover-line-fill,
+  .am-rhythm .about-background,
+  .am-rhythm .testimonial-background,
+  .am-path3 .benefit-intro-background,
+  .am-path3 .steps-background,
+  .am-path3 .steps-card,
+  .am-path3 .steps-circle-outline,
+  .am-path3 .paralax-background,
+  .am-path3 .membership-outline-circle,
+  .am-path3 .dropdown-wrapper,
+  .am-path3 .card-arrow-icon {
+    transform: none;
+    opacity: 1;
+  }
+  .am-rhythm .hover-slider-arrow {
+    opacity: 1;
+  }
+  .am-path3 .background-load-top,
+  .am-path3 .background-load-bottom {
+    display: none;
+  }
+}
