@@ -205,6 +205,7 @@
       --am-accent: #3a5348;
       --am-wash: #eeeae2;
       --am-glass: rgba(255, 255, 255, 0.86);
+      --am-nav-glass: rgba(250, 249, 246, 0.72);
       --am-shadow: 0 18px 50px rgba(22, 21, 19, 0.06);
       color-scheme: light;
     }
@@ -228,6 +229,7 @@
       --am-accent: #9cb3a6;
       --am-wash: #23211c;
       --am-glass: rgba(27, 26, 23, 0.86);
+      --am-nav-glass: rgba(18, 17, 15, 0.7);
       --am-shadow: 0 18px 50px rgba(0, 0, 0, 0.32);
       color-scheme: dark;
     }
@@ -367,7 +369,9 @@
     .am-nav-cover {
       position: absolute;
       inset: 0;
-      background: var(--am-bg);
+      background: var(--am-nav-glass);
+      backdrop-filter: blur(18px) saturate(1.2);
+      -webkit-backdrop-filter: blur(18px) saturate(1.2);
       box-shadow: 0 12px 36px -8px rgba(22, 21, 19, 0.06);
       transform: translateY(calc((var(--p) - 1) * 100%));
       pointer-events: none;
@@ -524,7 +528,9 @@
         right: 0;
         height: auto;
         margin: 0;
-        background: var(--am-bg);
+        background: var(--am-nav-glass);
+        backdrop-filter: blur(18px) saturate(1.2);
+        -webkit-backdrop-filter: blur(18px) saturate(1.2);
         flex-direction: column;
         align-items: stretch;
         gap: 0;
@@ -660,7 +666,7 @@
     }
 
     .am-slider .hero-inner {
-      width: min(1040px, calc(100% - 48px));
+      width: min(1400px, calc(100vw - 10vw));
       margin-inline: auto;
       display: grid;
       grid-template-columns: minmax(0, 1fr) 260px;
